@@ -759,6 +759,9 @@ KBUILD_CFLAGS	+= $(call cc-disable-warning,frame-address,)
 KBUILD_CFLAGS	+= $(call cc-disable-warning, format-truncation)
 KBUILD_CFLAGS	+= $(call cc-disable-warning, format-overflow)
 KBUILD_CFLAGS	+= $(call cc-disable-warning, address-of-packed-member)
+# Clang 21+ reports low-signal const default-initialization diagnostics across
+# normal kernel idioms such as typecheck() and smp_load_acquire().
+KBUILD_CFLAGS	+= $(call cc-disable-warning, default-const-init-unsafe)
 
 ifdef CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE
 KBUILD_CFLAGS += -O2
