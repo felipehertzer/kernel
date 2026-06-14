@@ -732,6 +732,7 @@ endif
 # cc-cross-prefix to determine CROSS_COMPILE.
 ifdef need-compiler
 include $(srctree)/scripts/Makefile.compiler
+KBUILD_CFLAGS += $(call cc-disable-warning, default-const-init-unsafe)
 endif
 
 ifdef config-build
