@@ -272,13 +272,18 @@ static int vpd_extcon_probe(struct platform_device *pdev)
 
 	vpd->dp_pwr = devm_regulator_get_optional(dev, "dp-pwr");
 	if (IS_ERR(vpd->dp_pwr)) {
-		dev_warn(dev, "failed to get dp-pwr\n");
+		ret = PTR_ERR(vpd->dp_pwr);
+		if (ret == -EPROBE_DEFER)
+			return ret;
+		dev_warn(dev, "failed to get dp-pwr: %d\n", ret);
 		vpd->dp_pwr = NULL;
 	}
 
-	ret = regulator_enable(vpd->dp_pwr);
-	if (ret)
-		dev_warn(dev, "failed to enable dp-pwr\n");
+	if (vpd->dp_pwr) {
+		ret = regulator_enable(vpd->dp_pwr);
+		if (ret)
+			dev_warn(dev, "failed to enable dp-pwr\n");
+	}
 
 	ret = extcon_set_property_capability(vpd->extcon, EXTCON_USB,
 					     EXTCON_PROP_USB_TYPEC_POLARITY);
